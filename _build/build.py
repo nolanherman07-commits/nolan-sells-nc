@@ -16,7 +16,7 @@ FACEBOOK = "https://www.facebook.com/profile.php?id=61578346302536"
 CALENDLY = ""  # optional: paste a Calendly link here (the Book a call button calls you until then)
 EXT = 'target="_blank" rel="noopener"'
 # Full web address of the site. Change this if you move to a custom domain (e.g. "https://nolansellsnc.com/").
-BASE = "https://nolanherman07-commits.github.io/nolan-sells-nc/"
+BASE = "https://hermanhomesholdings.com/"
 SHARE_IMAGE = "images/share.jpg"  # picture shown when a page link is texted or posted
 
 FEATURED = [
