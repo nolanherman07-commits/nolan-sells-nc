@@ -17,7 +17,7 @@ CALENDLY = ""  # optional: paste a Calendly link here (the Book a call button ca
 EXT = 'target="_blank" rel="noopener"'
 # Full web address of the site. Change this if you move to a custom domain (e.g. "https://nolansellsnc.com/").
 BASE = "https://hermanhomesholdings.com/"
-SHARE_IMAGE = "images/share.jpg"  # picture shown when a page link is texted or posted
+SHARE_IMAGE = "images/share-navigate.jpg"  # picture shown when a page link is texted or posted
 
 FEATURED = [
   ("5182 Corbin Ln", "Hickory, NC", "https://www.zillow.com/homedetails/5182-Corbin-Ln-Hickory-NC-28601/92556701_zpid/", "images/listings/5182-corbin-ln.jpg", "$205,000"),
@@ -144,14 +144,14 @@ def header(active):
     mlinks = "".join(f'<a href="{h}"{" class=\"active\"" if (h == active or (h == "index.html" and not active)) else ""}><span>{t}</span><i>→</i></a>' for h, t in mob)
     areas = "".join(f'<a href="{k}.html">{a["name"]}</a>' for k, a in AREAS.items())
     return f'''<header class="nav-wrap">
-  <nav class="nav-pill"><a href="index.html" class="nav-logo"><img src="images/logo.png" alt="Navigate Realty" /></a>{links}</nav>
+  <nav class="nav-pill"><a href="index.html" class="nav-logo"><img src="images/navigate-logo.png" alt="Navigate Realty" /></a>{links}</nav>
   <a href="contact.html" class="nav-cta">Let's talk</a>
   <nav class="tabbar" aria-label="Pages">{"".join(f'<a href="{h}"{" class=\"active\"" if h == active else ""}>{t}</a>' for h, t in TABS)}</nav>
 </header>'''
 
 FOOTER = f'''<footer class="foot">
   <div class="wrap foot-grid">
-    <a href="index.html"><img src="images/logo.png" alt="Navigate Realty" /></a>
+    <a href="index.html"><img src="images/navigate-logo.png" alt="Navigate Realty" /></a>
     <p>Nolan Herman, REALTOR® · Navigate Realty<br />{ADDRESS}</p>
     <div class="soc"><a href="about.html">About</a><a href="buy.html">Buy</a><a href="sell.html">Sell</a><a href="relocate.html">Relocate</a><a href="market.html">Market update</a><a href="listings.html">Listings</a><a href="contact.html">Contact</a></div>
     <div class="soc"><a href="{INSTAGRAM}" {EXT}>Instagram</a><a href="{FACEBOOK}" {EXT}>Facebook</a><a href="{ZILLOW}" {EXT}>Zillow</a><a href="{HOMES}" {EXT}>Homes.com</a></div>
@@ -163,7 +163,7 @@ FOOTER = f'''<footer class="foot">
 
 SCHEMA = json.dumps({
   "@context": "https://schema.org", "@type": "RealEstateAgent",
-  "name": "Nolan Herman, REALTOR®", "url": BASE, "image": BASE + "images/headshot.jpg", "logo": BASE + "images/logo.png",
+  "name": "Nolan Herman, REALTOR®", "url": BASE, "image": BASE + "images/headshot.jpg", "logo": BASE + "images/navigate-logo.png",
   "telephone": TEL, "email": EMAIL,
   "worksFor": {"@type": "RealEstateOrganization", "name": "Navigate Realty"},
   "address": {"@type": "PostalAddress", "streetAddress": "1523 Elizabeth Ave, Suite 120", "addressLocality": "Charlotte", "addressRegion": "NC", "postalCode": "28204", "addressCountry": "US"},
@@ -198,7 +198,7 @@ def page(fname, title, active, body, curtain=False, desc=DEFAULT_DESC):
 <link rel="stylesheet" href="elite.css?v={V_CSS}" />
 </head>
 <body{"" if curtain else ' class="page-fade"'}>
-{'<div class="curtain" aria-hidden="true"><img src="images/logo.png" alt="" /></div>' if curtain else ""}
+{'<div class="curtain" aria-hidden="true"><img src="images/navigate-logo.png" alt="" /></div>' if curtain else ""}
 <div class="cursor-glow" aria-hidden="true"></div>
 {header(active)}
 {body}
@@ -353,9 +353,9 @@ REVIEW_WALL = f'''<section class="rw" aria-label="Client reviews">
 RESUMES = '''<section class="sec resumes"><div class="wrap">
   <div class="head"><div><p class="eyebrow">Résumé</p><h2>See why clients <em>choose Nolan</em></h2></div></div>
   <div class="res-grid">
-    <a class="res-card reveal" href="Nolan-Herman-Listing-Resume.pdf" target="_blank" rel="noopener"><img src="images/resume-listing.jpg" alt="Listing résumé cover" />
+    <a class="res-card reveal" href="Nolan-Herman-Listing-Resume.pdf" target="_blank" rel="noopener"><img src="images/resume-listing-navigate.jpg" alt="Listing résumé cover" />
       <div><p class="eyebrow">For sellers</p><h3>Listing <em>résumé</em></h3><p>Results, my 15-step listing process, marketing plan and no-risk listing program.</p><span class="pill solid">Open résumé (PDF)</span></div></a>
-    <a class="res-card reveal" href="Nolan-Herman-Buyer-Resume.pdf" target="_blank" rel="noopener"><img src="images/resume-buyer.jpg" alt="Buyer résumé cover" />
+    <a class="res-card reveal" href="Nolan-Herman-Buyer-Resume.pdf" target="_blank" rel="noopener"><img src="images/resume-buyer-navigate.jpg" alt="Buyer résumé cover" />
       <div><p class="eyebrow">For buyers</p><h3>Buyer <em>résumé</em></h3><p>Results, how buying works, my no-risk buyers program and client reviews.</p><span class="pill solid">Open résumé (PDF)</span></div></a>
   </div></div></section>'''
 
