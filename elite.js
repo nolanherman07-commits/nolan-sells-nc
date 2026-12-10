@@ -1,9 +1,9 @@
-/* Nestlewood Realty: Elite */
+/* Navigate Realty: Elite */
 
 /* ===== SETTINGS ===== */
 // Background videos live in the videos/ folder. Each section picks its clip in _build/build.py.
 // If a video is missing, the animated mountain scene shows instead.
-const LEAD_EMAIL = "nolan@nestlewoodrealty.com";
+const LEAD_EMAIL = "nolanherman@navigaterealty.com";
 // Forms are delivered to LEAD_EMAIL by FormSubmit (formsubmit.co, free, no account).
 // The very first submission sends an "Activate form" email to LEAD_EMAIL; click it once.
 const FORM_ENDPOINT = "https://formsubmit.co/ajax/" + LEAD_EMAIL;
@@ -183,7 +183,7 @@ document.addEventListener("DOMContentLoaded", () => {
     const end = +el.dataset.count, pre = el.dataset.prefix || "", suf = el.dataset.suffix || "", t0 = performance.now();
     const step = (t) => {
       const p = Math.min(1, (t - t0) / 1800), e = 1 - Math.pow(1 - p, 3);
-      el.textContent = pre + Math.round(end * e) + suf;
+      el.textContent = pre + Math.round(end * e).toLocaleString("en-US") + suf;
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);

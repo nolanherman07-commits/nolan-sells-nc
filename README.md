@@ -1,4 +1,4 @@
-# Nolan Herman, REALTOR® | Nestlewood Realty (Elite site)
+# Nolan Herman, REALTOR® | Navigate Realty (Elite site)
 
 A cinematic multi-page site with animated Blue Ridge mountain scenes, glass menus and cards, and lots of motion.
 

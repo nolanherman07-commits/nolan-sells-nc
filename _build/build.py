@@ -6,8 +6,8 @@ V_CSS = hashlib.md5(open("elite.css", "rb").read()).hexdigest()[:8]
 V_JS = hashlib.md5(open("elite.js", "rb").read()).hexdigest()[:8]
 E = html.escape
 
-PHONE, TEL, EMAIL = "828-404-5335", "+18284045335", "nolan@nestlewoodrealty.com"
-ADDRESS = "825 Highland Ave SE, Hickory, NC 28602"
+PHONE, TEL, EMAIL = "828-404-5335", "+18284045335", "nolanherman@navigaterealty.com"
+ADDRESS = "1523 Elizabeth Ave, Suite 120, Charlotte, NC 28204"
 MAP = "https://www.google.com/maps/search/?api=1&query=" + ADDRESS.replace(" ", "+")
 ZILLOW = "https://www.zillow.com/profile/Nolansellnc"
 HOMES = "https://www.homes.com/real-estate-agents/nolan-herman/2672vt8/"
@@ -144,34 +144,34 @@ def header(active):
     mlinks = "".join(f'<a href="{h}"{" class=\"active\"" if (h == active or (h == "index.html" and not active)) else ""}><span>{t}</span><i>→</i></a>' for h, t in mob)
     areas = "".join(f'<a href="{k}.html">{a["name"]}</a>' for k, a in AREAS.items())
     return f'''<header class="nav-wrap">
-  <nav class="nav-pill"><a href="index.html" class="nav-logo"><img src="images/logo.png" alt="Nestlewood Realty" /></a>{links}</nav>
+  <nav class="nav-pill"><a href="index.html" class="nav-logo"><img src="images/logo.png" alt="Navigate Realty" /></a>{links}</nav>
   <a href="contact.html" class="nav-cta">Let's talk</a>
   <nav class="tabbar" aria-label="Pages">{"".join(f'<a href="{h}"{" class=\"active\"" if h == active else ""}>{t}</a>' for h, t in TABS)}</nav>
 </header>'''
 
 FOOTER = f'''<footer class="foot">
   <div class="wrap foot-grid">
-    <a href="index.html"><img src="images/logo.png" alt="Nestlewood Realty" /></a>
-    <p>Nolan Herman, REALTOR® · Nestlewood Realty<br />{ADDRESS}</p>
+    <a href="index.html"><img src="images/logo.png" alt="Navigate Realty" /></a>
+    <p>Nolan Herman, REALTOR® · Navigate Realty<br />{ADDRESS}</p>
     <div class="soc"><a href="about.html">About</a><a href="buy.html">Buy</a><a href="sell.html">Sell</a><a href="relocate.html">Relocate</a><a href="market.html">Market update</a><a href="listings.html">Listings</a><a href="contact.html">Contact</a></div>
     <div class="soc"><a href="{INSTAGRAM}" {EXT}>Instagram</a><a href="{FACEBOOK}" {EXT}>Facebook</a><a href="{ZILLOW}" {EXT}>Zillow</a><a href="{HOMES}" {EXT}>Homes.com</a></div>
   </div>
   <div class="wrap foot-areas"><span>Areas I serve</span>{"".join(f'<a href="{k}.html">{AREAS[k]["name"]}</a>' for k in CORRIDOR)}</div>
   <div class="wrap fine eho-line"><svg class="eho" viewBox="0 0 40 40" role="img" aria-label="Equal Housing Opportunity"><path d="M20 3 2 15v4h4v18h28V19h4v-4z" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/><rect x="12" y="20" width="16" height="3.4" fill="currentColor"/><rect x="12" y="27" width="16" height="3.4" fill="currentColor"/></svg>
-    <span>© <span class="yr">2026</span> Nestlewood Realty · Equal Housing Opportunity · REALTOR® · Lake Norman photo: <a href="https://commons.wikimedia.org/wiki/File:Governors-Island-Lake-Norman.jpg" target="_blank" rel="noopener">Christopher Sheridan</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></div>
+    <span>© <span class="yr">2026</span> Navigate Realty · Equal Housing Opportunity · REALTOR® · Lake Norman photo: <a href="https://commons.wikimedia.org/wiki/File:Governors-Island-Lake-Norman.jpg" target="_blank" rel="noopener">Christopher Sheridan</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a></span></div>
 </footer>'''
 
 SCHEMA = json.dumps({
   "@context": "https://schema.org", "@type": "RealEstateAgent",
   "name": "Nolan Herman, REALTOR®", "url": BASE, "image": BASE + "images/headshot.jpg", "logo": BASE + "images/logo.png",
   "telephone": TEL, "email": EMAIL,
-  "worksFor": {"@type": "RealEstateOrganization", "name": "Nestlewood Realty"},
-  "address": {"@type": "PostalAddress", "streetAddress": "825 Highland Ave SE", "addressLocality": "Hickory", "addressRegion": "NC", "postalCode": "28602", "addressCountry": "US"},
+  "worksFor": {"@type": "RealEstateOrganization", "name": "Navigate Realty"},
+  "address": {"@type": "PostalAddress", "streetAddress": "1523 Elizabeth Ave, Suite 120", "addressLocality": "Charlotte", "addressRegion": "NC", "postalCode": "28204", "addressCountry": "US"},
   "areaServed": [{"@type": "City", "name": AREAS[k]["name"] + ", NC"} for k in CORRIDOR],
   "sameAs": [ZILLOW, HOMES, INSTAGRAM, FACEBOOK],
 }, ensure_ascii=False)
 
-DEFAULT_DESC = "Nolan Herman, REALTOR® with Nestlewood Realty. Helping buyers and sellers from Hickory to Charlotte, including Conover, Newton, Lake Norman and Huntersville."
+DEFAULT_DESC = "Nolan Herman, REALTOR® with Navigate Realty. Helping buyers and sellers from Hickory to Charlotte, including Conover, Newton, Lake Norman and Huntersville."
 
 def page(fname, title, active, body, curtain=False, desc=DEFAULT_DESC):
     url = BASE + ("" if fname == "index.html" else fname)
@@ -192,7 +192,7 @@ def page(fname, title, active, body, curtain=False, desc=DEFAULT_DESC):
 <meta property="og:image:width" content="1200" /><meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <script type="application/ld+json">{SCHEMA}</script>
-<link rel="icon" href="images/tree-icon.png" /><link rel="apple-touch-icon" href="images/tree-icon.png" />
+<link rel="icon" href="https://assets.agentfire3.com/uploads/sites/2303/2025/08/Navigate-Services-Pseudo-Image.png" /><link rel="apple-touch-icon" href="https://assets.agentfire3.com/uploads/sites/2303/2025/08/Navigate-Services-Pseudo-Image.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="elite.css?v={V_CSS}" />
@@ -390,11 +390,11 @@ COUNTERS = '''<div class="counters reveal">
   <div><b data-count="10" data-prefix="$" data-suffix="M+">$10M+</b><span>Total volume</span></div>
   <div><b data-count="8" data-prefix="$" data-suffix="M+">$8M+</b><span>Sold in 2026</span></div>
   <div><b data-count="100" data-suffix="%">100%</b><span>Listings sold</span></div>
-  <div><b data-count="600" data-suffix="+">600+</b><span>Families helped by Nestlewood</span></div>
+  <div><b data-count="2500" data-suffix="+">2,500+</b><span>Homes sold by Navigate</span></div>
 </div>'''
 
 # ================= HOME =================
-page("index.html", "Nolan Herman, REALTOR® | Nestlewood Realty | Hickory, NC", "", f'''
+page("index.html", "Nolan Herman, REALTOR® | Navigate Realty | Hickory, NC", "", f'''
 <section class="hero" id="top">
   <div class="frame">
     <div class="photo-bg" style="background-image:url('images/stills/charlotte.jpg')"></div>
@@ -402,7 +402,7 @@ page("index.html", "Nolan Herman, REALTOR® | Nestlewood Realty | Hickory, NC", 
     <div class="fog f1"></div><div class="fog f2"></div><div class="fog f3"></div><div class="shade"></div>
     <div class="trace-line" aria-hidden="true"><span class="chip"><i></i> Serving Hickory &amp; Charlotte</span></div>
     <div class="hero-copy">
-      <p class="kicker">Nolan Herman · REALTOR® · Nestlewood Realty</p>
+      <p class="kicker">Nolan Herman · REALTOR® · Navigate Realty</p>
       <h1 class="split-words">Let's go <em>home.</em></h1>
       <p class="hero-sub">Buying and selling across Hickory, Conover, Granite Falls, Huntersville and the Charlotte area, made simple.</p>
       <div class="hero-btns"><a class="pill light" href="listings.html">Explore listings</a><a class="pill" href="sell.html#value">What's my home worth?</a></div>
@@ -435,14 +435,14 @@ page("index.html", "Nolan Herman, REALTOR® | Nestlewood Realty | Hickory, NC", 
 {panels(HOME_AREAS)}
 {TOOLS}
 {rail(FEATURED + SOLD, "Homes I'm <em>proud</em> to represent", "Featured &amp; sold", "listings.html")}
-{CTA}''', curtain=True, desc="Nolan Herman, REALTOR® with Nestlewood Realty. Buy, sell or relocate anywhere from Hickory to Charlotte. Free home value report, buyer and seller guides, and featured listings.")
+{CTA}''', curtain=True, desc="Nolan Herman, REALTOR® with Navigate Realty. Buy, sell or relocate anywhere from Hickory to Charlotte. Free home value report, buyer and seller guides, and featured listings.")
 
 # ================= ABOUT =================
-page("about.html", "About Nolan Herman | Nestlewood Realty", "about.html", f'''
-{page_hero("About", "Meet <em>Nolan.</em>", "Licensed REALTOR® with Nestlewood Realty, serving Hickory, Conover, Granite Falls, Huntersville and the Charlotte area.", "golden", video="beach")}
+page("about.html", "About Nolan Herman | Navigate Realty", "about.html", f'''
+{page_hero("About", "Meet <em>Nolan.</em>", "Licensed REALTOR® with Navigate Realty, serving Hickory, Conover, Granite Falls, Huntersville and the Charlotte area.", "golden", video="beach")}
 <section class="statement">
   <div class="wrap st-grid">
-    <div class="st-photo reveal"><div class="kb"><img src="images/headshot.jpg" alt="Nolan Herman" /></div><span class="tag-glass">Nestlewood Realty</span></div>
+    <div class="st-photo reveal"><div class="kb"><img src="images/headshot.jpg" alt="Nolan Herman" /></div><span class="tag-glass">Navigate Realty</span></div>
     <div>
       <p class="eyebrow reveal">My story</p>
       <h2 class="words">Real estate wasn't a family business, and I didn't have a traditional path into the <em>industry.</em></h2>
@@ -463,7 +463,7 @@ page("about.html", "About Nolan Herman | Nestlewood Realty", "about.html", f'''
     <div class="tl reveal"><i>4</i><h3>REALTOR®</h3><p>Two years in: $10M+ sold and 100% of my listings sold.</p></div>
   </div></div></section>
 {REVIEWS}
-{CTA}''', desc="Meet Nolan Herman, REALTOR® with Nestlewood Realty in Hickory, NC. $10M+ in sales and 100% of his listings sold.")
+{CTA}''', desc="Meet Nolan Herman, REALTOR® with Navigate Realty in Hickory, NC. $10M+ in sales and 100% of his listings sold.")
 
 # ================= BUY =================
 page("buy.html", "Buy a Home | Nolan Herman, REALTOR®", "buy.html", f'''
@@ -525,7 +525,7 @@ page("listings.html", "Listings | Nolan Herman, REALTOR®", "listings.html", f''
   <div class="grid3">{"".join(card(*l) for l in FEATURED)}</div></div></section>
 <section class="sec"><div class="wrap"><div class="head"><div><p class="eyebrow">Results</p><h2>Recently <em>sold</em></h2></div></div>
   <div class="grid3">{"".join(card(*l, sold=True) for l in SOLD)}</div></div></section>
-{CTA}''', desc="Featured homes for sale and recent sales by Nolan Herman, REALTOR® with Nestlewood Realty, across the Catawba Valley and beyond.")
+{CTA}''', desc="Featured homes for sale and recent sales by Nolan Herman, REALTOR® with Navigate Realty, across the Catawba Valley and beyond.")
 
 def credit_line(a):
     c = a.get("credit")
@@ -554,7 +554,7 @@ for key, a in AREAS.items():
 {CTA}''', desc=f"Thinking about living in {a['name']}, NC? {a['short']} Homes, neighborhoods and local tips from Nolan Herman, REALTOR®.")
 
 # ================= CONTACT =================
-page("contact.html", "Contact Nolan Herman | Nestlewood Realty", "contact.html", f'''
+page("contact.html", "Contact Nolan Herman | Navigate Realty", "contact.html", f'''
 {page_hero("Contact", "Let's <em>talk.</em>", "Call, text, email, or book a time. I respond fast.", "sunset", video="beach")}
 <section class="sec"><div class="wrap split2 top">
   <div class="reveal"><p class="eyebrow">Reach me</p><h2>I'm here to <em>help.</em></h2>
@@ -574,7 +574,7 @@ page("contact.html", "Contact Nolan Herman | Nestlewood Realty", "contact.html",
     <div><p class="eyebrow" style="color:rgba(255,255,255,.7)">Book a call</p><h2>Pick a <em>time.</em></h2>
       <div class="cal">{"".join(f'<i class="{"sel" if d == 14 else "av" if d in (9,10,15,16,17,21,22) else ""}">{d}</i>' for d in range(5, 26))}</div>
       <a class="pill solid" href="{CALENDLY or "tel:" + TEL}" style="margin-top:1rem">Book a call</a></div></div>
-</div></section>''', desc="Call, text or email Nolan Herman, REALTOR® at Nestlewood Realty, 825 Highland Ave SE, Hickory, NC. 828-404-5335.")
+</div></section>''', desc="Call, text or email Nolan Herman, REALTOR® at Navigate Realty, 1523 Elizabeth Ave, Charlotte, NC. 828-404-5335.")
 # ================= RELOCATE =================
 def town_card(k):
     a = AREAS[k]; h, c = DRIVE[k]
