@@ -319,7 +319,11 @@ document.addEventListener("DOMContentLoaded", () => {
         f.reset(); btn.textContent = "Sent! Nolan will be in touch."; showGuide();
         setTimeout(() => { btn.textContent = label; btn.disabled = false; }, 6000);
       } catch (err) {
-        btn.disabled = false; btn.textContent = "Couldn't send. Call or text 828-404-5335";
+        // Never lose a lead: fall back to a pre-filled email to Nolan.
+        btn.disabled = false; btn.textContent = label;
+        showGuide();
+        const body = [...data].map(([k, val]) => `${k}: ${val}`).join("\n");
+        location.href = `mailto:${LEAD_EMAIL}?subject=${encodeURIComponent(f.dataset.subject)}&body=${encodeURIComponent(body)}`;
       }
       return;
     }
