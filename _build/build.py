@@ -13,7 +13,7 @@ ZILLOW = "https://www.zillow.com/profile/Nolansellnc"
 HOMES = "https://www.homes.com/real-estate-agents/nolan-herman/2672vt8/"
 INSTAGRAM = "https://www.instagram.com/nolansellsnc/"
 FACEBOOK = "https://www.facebook.com/profile.php?id=61578346302536"
-CALENDLY = ""  # optional: paste a Calendly link here (the Book a call button calls you until then)
+CALENDLY = "https://calendar.google.com/calendar/appointments/schedules/AcZssZ0K_mdYRHQ74h_nRRb58_pa4ZONQM23WtEspP61zy3d01vx2-ZYItR-M4_zU0qjaAoP5hxbnBkV"  # Google Calendar booking page ("30 min with Nolan"); blank = Book a call dials your phone
 EXT = 'target="_blank" rel="noopener"'
 # Full web address of the site. Change this if you move to a custom domain (e.g. "https://nolansellsnc.com/").
 BASE = "https://hermanhomesholdings.com/"
@@ -378,7 +378,7 @@ CTA = f'''<section class="contact">
       <p>Call, text, email, or book a time. I respond fast.</p>
       <div class="hero-btns center">
         <a class="pill solid" href="tel:{TEL}">Call {PHONE}</a><a class="pill light" href="sms:{TEL}">Text Nolan</a>
-        <a class="pill" href="mailto:{EMAIL}">Email Nolan</a><a class="pill" href="{BOOK}">Book a call</a>
+        <a class="pill" href="mailto:{EMAIL}">Email Nolan</a><a class="pill" href="{BOOK}" {EXT if CALENDLY else ""}>Book a call</a>
       </div>
     </div>
   </div>
@@ -573,7 +573,7 @@ page("contact.html", "Contact Nolan Herman | Navigate Realty", "contact.html", f
   <div class="booking reveal"><div class="scene" data-scene="night"></div><div class="stars"></div>
     <div><p class="eyebrow" style="color:rgba(255,255,255,.7)">Book a call</p><h2>Pick a <em>time.</em></h2>
       <div class="cal">{"".join(f'<i class="{"sel" if d == 14 else "av" if d in (9,10,15,16,17,21,22) else ""}">{d}</i>' for d in range(5, 26))}</div>
-      <a class="pill solid" href="{CALENDLY or "tel:" + TEL}" style="margin-top:1rem">Book a call</a></div></div>
+      <a class="pill solid" href="{CALENDLY or "tel:" + TEL}" {EXT if CALENDLY else ""} style="margin-top:1rem">Book a call</a></div></div>
 </div></section>''', desc="Call, text or email Nolan Herman, REALTOR® at Navigate Realty, 1523 Elizabeth Ave, Charlotte, NC. 828-404-5335.")
 # ================= RELOCATE =================
 def town_card(k):
